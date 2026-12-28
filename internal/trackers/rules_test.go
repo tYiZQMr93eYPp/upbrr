@@ -1348,6 +1348,31 @@ func TestEvaluateRulesNonDiscLanguagePoliciesSkipDiscs(t *testing.T) {
 	}
 }
 
+func TestNOBSValidationRejectsInvalidContentFilename(t *testing.T) {
+	t.Parallel()
+	subject := api.TrackerValidationSubject{
+		SourcePath: "Example Movie 2026",
+		FileList:   []string{"Example Movie 2026/Example: Movie.mkv"},
+		Container:  "mkv",
+		Type:       "WEBDL",
+		Identity:   api.ExternalIdentity{Category: api.CanonicalCategoryMovie},
+		Release:    api.ReleaseInfo{Resolution: "1080p"},
+		AssetFacts: api.AssetFacts{
+			Status: api.MetadataEvidenceStatusComplete,
+			MediaInfoText: api.AssetEvidence{
+				Status: api.MetadataEvidenceStatusComplete,
+				Ready:  true,
+				Count:  1,
+			},
+		},
+	}
+	failures := validationPolicyFailuresForTest(t, "NOBS", subject)
+	failure, ok := findRuleFailure(failures, "nobs_invalid_filename")
+	if !ok || failure.Disposition != api.RuleDispositionStrict || !strings.Contains(failure.Reason, "Example: Movie.mkv") {
+		t.Fatalf("NOBS filename failure = %#v, failures=%#v", failure, failures)
+	}
+}
+
 func TestEvaluateRulesTTRLanguageFailuresAreWaivable(t *testing.T) {
 	t.Parallel()
 

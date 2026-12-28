@@ -266,6 +266,8 @@ func TestUnit3DDescriptionsEmbedSizedFullImages(t *testing.T) {
 			width := "[img=420]"
 			if name == "AITHER" || name == "DP" || name == "OE" {
 				width = "[img=350]"
+			} else if name == "NOBS" {
+				width = "[img=600]"
 			}
 			preview, err := definition.RenderDescriptionSample(t.Context(), trackers.DescriptionSample{Subject: subject, Assets: assets}, settings, config.TrackerConfig{})
 			if err != nil {

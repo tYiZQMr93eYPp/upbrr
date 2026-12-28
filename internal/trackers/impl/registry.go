@@ -50,6 +50,7 @@ import (
 	"github.com/autobrr/upbrr/internal/trackers/impl/unit3d/sites/lt"
 	"github.com/autobrr/upbrr/internal/trackers/impl/unit3d/sites/lume"
 	"github.com/autobrr/upbrr/internal/trackers/impl/unit3d/sites/mns"
+	"github.com/autobrr/upbrr/internal/trackers/impl/unit3d/sites/nobs"
 	"github.com/autobrr/upbrr/internal/trackers/impl/unit3d/sites/oe"
 	"github.com/autobrr/upbrr/internal/trackers/impl/unit3d/sites/otw"
 	"github.com/autobrr/upbrr/internal/trackers/impl/unit3d/sites/pt"
@@ -118,6 +119,7 @@ func unit3DDefinitions() []trackers.Definition {
 		lt.Profile(),
 		lume.Profile(),
 		mns.Profile(),
+		nobs.Profile(),
 		oe.Profile(),
 		otw.Profile(),
 		pt.Profile(),
