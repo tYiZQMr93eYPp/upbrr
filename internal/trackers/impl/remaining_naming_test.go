@@ -104,6 +104,14 @@ func TestGeneratedDVDRipNamesIncludeResolutionAndOmitDVDSourceAcrossTrackers(t *
 					t.Fatalf("custom generated name=%q, want %q", name, want)
 				}
 			}
+			// NOBS omits resolution for DVD sources and names the DVD system in the source.
+			if tracker == "NOBS" {
+				const want = "Example Movie 2026 PAL DVDRip DTS 2.0 x264-GRP"
+				if name != want {
+					t.Fatalf("NOBS generated name=%q, want %q", name, want)
+				}
+				return
+			}
 			// ASC uploads a localized display title with separate video dimensions.
 			if tracker != "ASC" && !strings.Contains(name, "576p") {
 				t.Fatalf("tracker omitted known DVDRip resolution in %q", name)

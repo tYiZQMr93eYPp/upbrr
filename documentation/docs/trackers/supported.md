@@ -45,6 +45,7 @@ upbrr supports the trackers listed below. For configuration and authentication, 
 - Luminarr
 - MidnightScene
 - Nebulance
+- NOBS
 - Oldtoons
 - OnlyEncodes+
 - PassThePopcorn
